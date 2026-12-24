@@ -17,8 +17,8 @@ teaser: /assets/img/vadl/vibration-bench-square.jpg
 facts:
   - label: "Assembly bench"
     value: "15–61 Hz"
-  - label: "Sustained level"
-    value: "Up to 7 g (13 g peak)"
+  - label: "Highest acceleration"
+    value: "About 14 g"
   - label: "Component bench"
     value: "0–4 kHz"
   - label: "Data acquisition"
@@ -38,7 +38,7 @@ Two benches split the frequency range, both built from off-the-shelf parts:
 - **Assembly bench:** a rotating-unbalance shaker for assemblies up to 1.5 lb.
 - **Component bench:** 0–4 kHz, for individual circuit cards, connections, and small parts.
 
-On the assembly bench, a 12 V DC motor hangs from the underside of the top plate in a 3D-printed clamp on four bolted standoffs, and spins two eccentric masses (0.227 kg each, 13.7 mm off the shaft). Each revolution produces a rotating force that grows with the square of speed, about 920 N at 61 Hz. An adjustable 3.4–12.6 V supply sets motor speed, which sets both the frequency and the force.
+On the assembly bench, a 12 V DC motor hangs from the underside of the top plate in a 3D-printed clamp on four bolted standoffs, and spins two eccentric masses (0.227 kg each, 13.7 mm off the shaft). Each revolution produces a rotating force that grows with the square of speed, about 927 N at 61.5 Hz. An adjustable 3.4–12.6 V supply sets motor speed, which sets both the frequency and the force.
 
 The top plate is MDF with a grid of mounting holes, so boards and assemblies can be bolted down on standoffs or printed legs. The plate sits on a 3D-printed housing, and the whole bench stands on wetted silicone suction feet.
 
@@ -66,30 +66,34 @@ Response is measured with the lab's Dytran 7586A2 VibraScout accelerometer, a tr
 
 ## Mounting and settling
 
-Early runs rattled, and the motor speed jumped past the 25–34 Hz range instead of rising smoothly. Two changes fixed this: bolting the motor through all four mounting holes instead of two, and letting the box sit until the suction feet sealed to the table before testing. After that, every speed below 56 Hz could be held steadily (41 of 41 holds).
+Early runs rattled, and the motor speed jumped past the 25–34 Hz range instead of rising smoothly. Two changes fixed this: bolting the motor through all four mounting holes instead of two, and letting the box sit until the suction feet sealed to the table before testing. After that, 54 of 55 holds below 56 Hz were steady. The exception was one hold near 53 Hz, where the vertical axis rattled.
 
 ## Characterization
 
-The supply voltage was stepped from 3.4 to 12.6 V and each step was held while the accelerometer recorded. Only steady holds within the sensor's range were kept. The sustained level is a sine fitted at the shaft speed; the peak is the largest single swing, which includes harmonics and small knocks.
+The supply voltage was stepped from 3.4 to 12.6 V and held at each step. Speed and displacement were logged in LabVIEW, and acceleration was recorded with the Dytran software at 4 kHz across 10 recordings. Only steady holds are included.
 
-| Supply (V) | Speed (Hz) | Y sustained (g) | Y peak (g) | Z sustained (g) | Y amplitude (mm) |
-|---:|---:|---:|---:|---:|---:|
-| 3.42 | 14.8 | 0.54 | 1.0 | 1.05 | 0.62 |
-| 5.03 | 25.0 | 1.07 | 1.6 | 1.98 | 0.43 |
-| 7.01 | 36.2 | 2.31 | 3.7 | 2.86 | 0.44 |
-| 10.00 | 51.1 | 4.84 | 7.9 | 3.50 | 0.46 |
-| 11.10 | 55.2 | 5.82 | 11.2 | 3.40 | 0.47 |
-| 12.60 | 61.4 | 7.39 | 13.2 | 3.48 | 0.49 |
+Acceleration is the highest reading in each 0.2 s of data, typical of the hold. It includes faster vibration riding on top of the motion at motor speed, which on its own reaches about 7.4 g in Y.
+
+| Supply (V) | Speed (Hz) | X highest (g) | Y highest (g) | Z highest (g) | Y displacement (mm) | Z displacement (mm) |
+|---:|---:|---:|---:|---:|---:|---:|
+| 3.42 | 14.8 | 0.8 | 1.0 | 1.5 | 0.62 | 1.38 |
+| 5.03 | 24.4 | 1.0 | 1.5 | 3.1 | 0.40 | 0.83 |
+| 7.01 | 36.0 | 2.0 | 3.7 | 6.1 | 0.44 | 0.54 |
+| 8.68 | 44.3 | 3.5 | 5.3 | 7.7 | 0.44 | 0.42 |
+| 10.00 | 50.9 | 5.1 | 7.9 | 9.7 | 0.46 | 0.33 |
+| 11.40 | 56.9 | 5.4 | 11.6 | 12.4 | 0.48 | 0.26 |
+| 12.60 | 61.5 | 4.8 | 13.8 | 11.2 | 0.49 | 0.23 |
 
 <figure class="fig-white">
-  <img src="{{ '/assets/img/vadl/vibration-bench-response.png' | relative_url }}" alt="Two plots: motor speed rising with supply voltage, and Y and Z acceleration rising with supply voltage up to 7.4 g sustained and 13 g peak" loading="lazy">
-  <figcaption>(a) Motor speed against supply voltage, with a fitted curve within 0.26 Hz of every measured point. (b) Y and Z acceleration against supply voltage. Open markers use voltages read from the curve.</figcaption>
+  <img src="{{ '/assets/img/vadl/vibration-bench-response.png' | relative_url }}" alt="Two plots: motor speed rising with supply voltage from 15 to 61 Hz, and highest X, Y and Z acceleration against supply voltage, with Y reaching about 14 g" loading="lazy">
+  <figcaption>(a) Motor speed against supply voltage, fitted curve. (b) Highest acceleration against supply voltage. The dashed line is the sensor's rated range.</figcaption>
 </figure>
 
-- **Y is the working axis.** Its amplitude stays near 0.45 mm from 25 to 61 Hz, so its acceleration grows with the square of frequency.
-- **Z levels off** near 3.4 g above about 45 Hz. X stays below 0.4 g.
-- **12.6 V is less repeatable.** Y repeats at 7.0–7.5 g, but Z rattles in about half of the holds, so tests that need a repeatable level stay at or below 11.1 V.
-- **There is room to improve.** Measured Y at 61 Hz is about 13% of a simple free-body prediction. Possible causes, not yet checked, are the phasing of the two masses, energy lost into the table, and sensor placement.
+- **Voltage sets frequency.** The fitted curve matches every measured speed within 0.3 Hz.
+- **Acceleration rises quickly at the top.** Going from 10.0 to 12.6 V raises the highest Y reading from 7.9 to 13.8 g.
+- **Y displacement stays nearly constant.** Above 5 V it stays between 0.40 and 0.49 mm, as expected for a rotating-mass shaker. Z displacement falls from 1.38 to 0.23 mm over the full range.
+- **12.6 V is at the limit.** The highest Y reading varies from 12.3 to 15.2 g between holds, past the sensor's ±14 g rating, and Z rattles in some holds. Tests that need a repeatable level stay at or below 11.4 V.
+- **There is room to improve.** The motion at motor speed is about 13% of a simple free-body prediction. Possible causes, not yet checked, are the phasing of the two masses, energy lost into the table, and sensor placement.
 
 ## Status
 
