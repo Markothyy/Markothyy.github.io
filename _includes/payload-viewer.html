@@ -1,0 +1,14 @@
+{%- comment -%} Banner image that becomes a 3D viewer when tapped. Nothing extra loads until then. {%- endcomment -%}
+<figure class="project__hero viewer" data-viewer data-src="{{ '/assets/js/payload-viewer.js' | relative_url }}?v={{ site.time | date: '%s' }}" data-model="{{ page.model | relative_url }}">
+  <div class="viewer__stage" data-stage>
+    <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title | escape }}">
+    <button class="viewer__open" type="button" data-open>Explore in 3D</button>
+    <p class="viewer__part" data-part role="status" hidden></p>
+  </div>
+  <div class="viewer__bar" data-bar hidden>
+    <button class="viewer__btn" type="button" data-play aria-pressed="false">Play cycle</button>
+    <label class="viewer__scrub"><span data-step></span><input type="range" min="0" max="79" step="0.05" value="37" data-scrub aria-label="Molding cycle position"></label>
+    <button class="viewer__btn" type="button" data-reset>Reset view</button>
+  </div>
+  <figcaption class="viewer__hint" data-hint hidden>Drag to rotate, pinch or scroll to zoom, tap a part for its name. Concept model; cycle timing is illustrative.</figcaption>
+</figure>

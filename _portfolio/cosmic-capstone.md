@@ -11,6 +11,7 @@ status: "In progress"
 featured: true
 order: 3
 image: /assets/img/cosmic/payload-cad-wide.jpg
+model: /assets/models/cosmic-payload.glb
 teaser: /assets/img/cosmic/payload-cad-square.jpg
 image_alt: "Concept CAD of the payload: resin tank, pump, and electronics on the left, hinged mold and robot arm in the center, inspection and hardness stations on the right, inside an aluminum extrusion frame"
 math: true
