@@ -10,6 +10,9 @@ tools: "CAD, 3D printing, COMSOL Multiphysics, vacuum testing"
 status: "In progress"
 featured: true
 order: 3
+image: /assets/img/cosmic/payload-cad-wide.jpg
+teaser: /assets/img/cosmic/payload-cad-square.jpg
+image_alt: "Concept CAD of the payload: resin tank, pump, and electronics on the left, hinged mold and robot arm in the center, inspection and hardness stations on the right, inside an aluminum extrusion frame"
 math: true
 facts:
   - label: "Envelope"
@@ -96,6 +99,27 @@ After the first review, the team moved from thermoplastic pellets to a UV-curabl
 6. The part is extracted from the mold.
 7. The part is checked for hardness, weight, and deflection, then passed or failed against use-case requirements.
 8. A robot arm places the part in an accepted or rejected bin.
+
+The CAD renders below and at the top of this page show the concept layout. The full payload has not been built; the design-build-tests cover individual steps.
+
+<div class="fig-row fig-row--fill" style="--cols: 2; --ratio: 4 / 3">
+  <figure>
+    <img src="{{ '/assets/img/cosmic/cad-uv-cure.jpg' | relative_url }}" alt="CAD render of the closed mold shown see-through, with UV LED boards above and below the cavity" loading="lazy">
+    <figcaption>Step 5: UV LEDs in both mold halves. Mold shown see-through.</figcaption>
+  </figure>
+  <figure>
+    <img src="{{ '/assets/img/cosmic/cad-mold-open.jpg' | relative_url }}" alt="CAD render of the hinged mold opened, with a molded tube on the core pin" loading="lazy">
+    <figcaption>Step 6: hinged mold open, tube on the core pin.</figcaption>
+  </figure>
+  <figure>
+    <img src="{{ '/assets/img/cosmic/cad-inspection.jpg' | relative_url }}" alt="CAD render of a molded tube clipped to a rotating stage between cameras" loading="lazy">
+    <figcaption>Step 7: camera inspection on a rotating stage.</figcaption>
+  </figure>
+  <figure>
+    <img src="{{ '/assets/img/cosmic/cad-hardness-test.jpg' | relative_url }}" alt="CAD render of an indenter pressing on a molded tube held in a V-block" loading="lazy">
+    <figcaption>Step 7: hardness test with an indenter and load cell.</figcaption>
+  </figure>
+</div>
 
 Sensors and imaging provide error detection at several steps. The second design-build-test addressed pumping, curing, and part validation.
 
