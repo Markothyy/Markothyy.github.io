@@ -1,6 +1,6 @@
 ---
-title: "In-space manufacturing payload"
-short_title: "In-space manufacturing payload"
+title: "COSMIC In Space Manufacturing Process - Senior Design Project"
+short_title: "COSMIC In Space Manufacturing Process - Senior Design Project"
 summary: "Senior design project developing a semi-autonomous payload for Arkisys's Bosuns Locker Max that molds and UV-cures resin structural parts in orbit."
 category: "Space hardware"
 context: "Senior design, COSMIC Capstone Challenge"
